@@ -1,0 +1,34 @@
+{
+  "name": "ClaudeCode-Ollama-Sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    // As stated on offical doc, the 1 only points to the install script. It will install the latest Claude Code release.
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    // TODO: Change the base URL to match your Ollama server's address
+    "ANTHROPIC_BASE_URL": "http://host.docker.internal:11434",
+    "ANTHROPIC_AUTH_TOKEN": "ollama",
+    "ANTHROPIC_API_KEY": "",
+    // Opts out of telemetry and error reporting
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    // Disable the dynamic billing headers for Anthropic when using with third-party LLM to avoid breaking prefix caching mechanism.
+    "CLAUDE_CODE_ATTRIBUTION_HEADER": "0"
+  },
+  "mounts": [
+    // Mount the claude config as a volume to persist the settings and model cache across container rebuilds.
+    // NOTE: devcontainerId is the same across rebuilds if file structure doesn't change, so it will reuse the same volume and thus the same claude config and model cache.
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+  ],
+  // This explicitly assigns the bound folder to the vscode user inside the container
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude",
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway"
+  ]
+}
