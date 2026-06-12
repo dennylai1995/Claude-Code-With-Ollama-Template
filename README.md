@@ -1,7 +1,9 @@
 <div align="center">
+
 # Claude Code with Ollama 🦙 - Template
 
 This repo is a project template which runs Claude Code inside a VS Code - Dev Container and uses local LLM models powered by Ollama (aka no API token bills 🤓).
+
 </div>
 
 ---
@@ -22,7 +24,7 @@ This repo is a project template which runs Claude Code inside a VS Code - Dev Co
 .claude/settings.json
 
 # 6. Start the dev container
-Command Palette > Dev Containers: Rebuild Container
+Command Palette > Dev Containers: Reopen in Container
 
 # 7. Open a terminal inside the dev container and run
 claude
